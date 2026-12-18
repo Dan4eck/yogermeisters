@@ -335,7 +335,8 @@ function Programme({ experience, language, title }: {
 export default function RetreatExperiencePage({
   retreat, experience, language, setLanguage,
 }: RetreatExperiencePageProps): ReactElement {
-  const copy = { ...COPY[language], ...(retreat.slug === 'yoga-and-mountains-retreat' ? MOUNTAINS_COPY[language] : {}) };
+  const isMountainRetreat = ['yoga-and-mountains-retreat', 'yoga-and-ski-retreat'].includes(retreat.slug);
+  const copy = { ...COPY[language], ...(isMountainRetreat ? MOUNTAINS_COPY[language] : {}) };
   const coverImage = getRetreatImageUrl(retreat.coverImage);
   const discount = retreat.price.trim().match(/^(.+?)\s+early(?:\s+bird)?\s*\/\s*(.+)$/i);
   const currentPrice = discount?.[1].trim() ?? retreat.price;
@@ -426,7 +427,7 @@ export default function RetreatExperiencePage({
             <div className={styles.bookingOffer}>
               <div className={styles.bookingPrices}>
                 {regularPrice ? <del>{regularPrice}</del> : null}
-                <p className={styles.bookingPrice}>{currentPrice}</p>
+                <p className={/\d/.test(currentPrice) ? styles.bookingPrice : styles.priceLabel}>{currentPrice}</p>
               </div>
             </div>
             <div className={styles.bookingButtons}>

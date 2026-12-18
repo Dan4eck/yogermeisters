@@ -3,10 +3,11 @@ import path from 'node:path';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 
-import { getRetreatBySlug, retreatSeedData } from '../shared/retreats';
+import { getRetreatBySlug, listRetreats, retreatSeedData } from '../shared/retreats';
 import { sriLankaRetreat } from '../shared/retreats/sri-lanka';
 import { ciraliRetreat } from '../shared/retreats/cirali';
 import { mountainsRetreat } from '../shared/retreats/mountains';
+import { yogaAndSkiRetreat } from '../shared/retreats/yoga-and-ski';
 import type { RetreatExperience } from '../shared/retreats/experience';
 import type { RetreatSeed, RetreatUpdate } from '../shared/retreats/types';
 import type { AdminRepository } from './admin-repository';
@@ -35,6 +36,36 @@ function createRepository(): AdminRepository {
 }
 
 describe('structured retreat experience', () => {
+  it('serves the February Yoga & Ski timetable, videos and transfer arrangements in both languages', async () => {
+    const app = createApp({ adminRepository: createRepository() });
+    const { id: _id, slug, ...data } = yogaAndSkiRetreat;
+    expect(parseRetreatUpdate(data)).toEqual(data);
+    expect(existsSync(path.resolve('client/public', `.${data.coverImage}`))).toBe(true);
+    for (const language of ['ru', 'en'] as const) {
+      const upcoming = listRetreats('upcoming', language, '2027-02-04');
+      expect(upcoming.retreats.some((item): boolean => item.slug === slug)).toBe(true);
+      const response = await request(app).get(`/api/retreats/${slug}?language=${language}`).expect(200);
+      const { status, experience } = response.body.retreat;
+      expect(status).toBe('active');
+      expect(response.body.retreat.dateLabel).toBe(language === 'ru' ? '5-7 февраля 2027' : '5-7 February 2027');
+      expect(response.body.retreat.price).toBe(language === 'ru' ? 'По запросу' : 'On request');
+      expect(experience.inclusions.included).toHaveLength(7);
+      expect(experience.inclusions.excluded).toHaveLength(4);
+      expect(experience.inclusions.included[4]).toContain(language === 'ru' ? 'ратраке' : 'snowcat');
+      expect(experience.inclusions.excluded[3]).toContain(language === 'ru' ? 'места встречи' : 'meeting point');
+      expect(experience.days.every((day: RetreatExperience['days'][number]): boolean => Boolean(day.video))).toBe(true);
+      expect(experience.stayText).toContain(language === 'ru' ? 'камин' : 'fireplace');
+      expect(experience.days.map((day: RetreatExperience['days'][number]) => [
+        day.date, day.schedule.map((item) => item.time),
+      ])).toEqual([
+        ['2027-02-05', ['16:00-17:30', '18:00', '20:00', '21:00']],
+        ['2027-02-06', ['7:50', '8:45-9:30', '9:40', '10:00', '18:30', '20:00', '20:40']],
+        ['2027-02-07', ['7:50', '9:20', '10:00', '10:30']],
+      ]);
+      expect(experience.days[2].schedule[3].text).toContain(language === 'ru' ? 'покататься' : 'slopes');
+    }
+  });
+
   it('serves all eight localized days through the existing public API', async () => {
     const app = createApp({ adminRepository: createRepository() });
     for (const language of ['ru', 'en'] as const) {
@@ -216,6 +247,7 @@ describe('structured retreat experience', () => {
       sriLankaRetreat.experience!, sriLankaRetreat.translations!.ru!.experience!,
       ciraliRetreat.experience!, ciraliRetreat.translations!.ru!.experience!,
       mountainsRetreat.experience!, mountainsRetreat.translations!.ru!.experience!,
+      yogaAndSkiRetreat.experience!, yogaAndSkiRetreat.translations!.ru!.experience!,
     ];
     for (const experience of experiences) {
       const images = [

@@ -18,7 +18,7 @@
   position: relative;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 3 * var(--card-gap)) / 4);
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--card-gap);
   align-items: stretch;
   min-width: 0;
@@ -266,6 +266,17 @@
   }
 }
 
+@media (min-width: 1000px) {
+  .track:has(.card:nth-child(5)) .cardTitle {
+    font-size: clamp(22px, 2.05vw, 42px);
+    overflow-wrap: anywhere;
+  }
+
+  .track:has(.card:nth-child(5)) :is(.cardHeading, .cardCopy) {
+    padding: clamp(14px, 1.4vw, 28px);
+  }
+}
+
 @media (max-width: 999px) {
   .section {
     padding: 64px 16px;
@@ -285,6 +296,31 @@
     height: clamp(420px, 64svh, 520px);
     border-radius: 16px;
     scroll-snap-align: none;
+  }
+
+  .card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    height: 260px;
+  }
+
+  .card:first-child:nth-last-child(odd) .cardTitle {
+    writing-mode: horizontal-tb;
+  }
+
+  .card:first-child:nth-last-child(odd) :is(.unavailable, .location) {
+    display: flex;
+  }
+
+  .card:first-child:nth-last-child(odd) .cardCopy {
+    gap: 10px;
+  }
+
+  .card:first-child:nth-last-child(odd) :is(.inlineStatus, .dateRoute) {
+    display: none;
+  }
+
+  .card:first-child:nth-last-child(odd) .date {
+    display: inline-flex;
   }
 
   .card::after {

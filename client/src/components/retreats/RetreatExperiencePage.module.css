@@ -284,3 +284,24 @@
   .earlyBird[data-arrived='true'] { animation: none; }
   .page *, .page *::before, .page *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+.priceLabel { font-size: clamp(32px, 4vw, 62px); line-height: 1.1; font-weight: 750; letter-spacing: -.05em; }
+.page[data-retreat='yoga-and-ski-retreat'] .heroImage { object-position: 50% 60%; filter: brightness(.82); }
+.page[data-retreat='yoga-and-ski-retreat'] .stay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.page[data-retreat='yoga-and-ski-retreat'] .stayCopy p { white-space: pre-line; max-width: 60ch; }
+.page[data-retreat='yoga-and-ski-retreat'] .stayPhotos { display: block; aspect-ratio: 3 / 4; max-height: 780px; }
+.page[data-retreat='yoga-and-ski-retreat'] .stayPhotos .photograph { aspect-ratio: inherit; }
+.page[data-retreat='yoga-and-ski-retreat'] .dayVideo video {
+  aspect-ratio: auto;
+  max-height: 520px;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+@media (max-width: 800px) {
+  .page[data-retreat='yoga-and-ski-retreat'] .heroImage { filter: brightness(.62); }
+  .page[data-retreat='yoga-and-ski-retreat'] .heroText { color: var(--paper); }
+  .page[data-retreat='yoga-and-ski-retreat'] .stay { grid-template-columns: minmax(0, 1fr); }
+  .page[data-retreat='yoga-and-ski-retreat'] .stayPhotos { width: 100%; max-width: 480px; }
+}

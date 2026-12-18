@@ -49,6 +49,14 @@ interface RetreatCard {
 
 const RETREAT_SLOTS: readonly RetreatSlot[] = [
   {
+    slug: 'yoga-and-ski-retreat',
+    image: '/assets/retreats/yoga-and-ski/cover.webp',
+    alt: {
+      ru: 'Канатная дорога над заснеженным лесом в Крконошах',
+      en: 'A ski lift above the snowy forest in the Krkonoše mountains',
+    },
+  },
+  {
     slug: 'sri-lanka-yoga-tour',
     image: '/assets/landing-v3/retreats/sri-lanka.webp',
     alt: {

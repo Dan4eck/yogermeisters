@@ -42,7 +42,7 @@ describe('link previews', () => {
     for (const [url, title, image] of pages) {
       const response = await request(app).get(`${url}?utm_source=telegram`).set('Host', 'yogermeisters.com')
         .set('X-Forwarded-Proto', 'https');
-      expect(response.text).toContain(`<meta property="og:title" content="${title}" />`);
+      expect(response.text).toContain(`<meta property="og:title" content="${title.replaceAll('&', '&amp;')}" />`);
       expect(response.text).toContain(`<meta property="og:image" content="https://yogermeisters.com/assets/og/${image}.jpg" />`);
       expect(response.text).toContain(`<meta name="twitter:image" content="https://yogermeisters.com/assets/og/${image}.jpg" />`);
       expect(response.text).toContain(`<meta property="og:url" content="https://yogermeisters.com${url}" />`);

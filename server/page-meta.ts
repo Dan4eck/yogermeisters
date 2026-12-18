@@ -30,6 +30,7 @@ const RETREAT_IMAGES: ReadonlyMap<string, `/${string}`> = new Map<string, `/${st
   'sri-lanka-yoga-tour',
   'cirali-yoga-tour',
   'yoga-and-mountains-retreat',
+  'yoga-and-ski-retreat',
   'nepal-buddhist-pilgrimage-tour',
 ].map((slug: string): [string, `/${string}`] => [slug, `/assets/og/${slug}.jpg`]));
 

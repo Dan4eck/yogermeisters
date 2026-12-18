@@ -2,6 +2,7 @@ import { ciraliRetreat } from './cirali';
 import { mountainsRetreat } from './mountains';
 import { nepalRetreat } from './nepal';
 import { sriLankaRetreat } from './sri-lanka';
+import { yogaAndSkiRetreat } from './yoga-and-ski';
 import type {
   RetreatLanguage,
   RetreatListResponse,
@@ -36,7 +37,9 @@ export type {
   RetreatUpdate,
 };
 
-export const retreatSeedData: readonly RetreatSeed[] = [ciraliRetreat, mountainsRetreat, nepalRetreat, sriLankaRetreat];
+export const retreatSeedData: readonly RetreatSeed[] = [
+  ciraliRetreat, mountainsRetreat, nepalRetreat, sriLankaRetreat, yogaAndSkiRetreat,
+];
 
 function matchesView(retreat: RetreatRecord, view: RetreatView, today: string): boolean {
   const isPast = retreat.endDate < today;
@@ -64,7 +67,7 @@ function localizeRetreat(seed: RetreatSeed, language: RetreatLanguage): RetreatR
     startDate: seed.startDate,
     endDate: seed.endDate,
     dateLabel: translation?.dateLabel ?? seed.dateLabel,
-    price: seed.price,
+    price: seed.price === 'On request' && language === 'ru' ? 'По запросу' : seed.price,
     bookingUrl: seed.bookingUrl,
     coverImage: seed.coverImage,
     experience: translation?.experience ?? seed.experience,
